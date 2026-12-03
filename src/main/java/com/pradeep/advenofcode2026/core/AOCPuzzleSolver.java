@@ -35,10 +35,10 @@ public abstract class AOCPuzzleSolver {
         System.out.println("Reading puzzle input from resource: " + inputFileName);
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
             String line;
-            System.out.println("line = reader.readLine()"); // Debugging line to check if reading starts
+            // System.out.println("line = reader.readLine()"); // Debugging line to check if reading starts
             while((line = reader.readLine()) != null) {
                 inputLines.add(line);
-                System.out.println("Read line: " + line); // Debugging line to print each read line
+//                System.out.println("Read line: " + line); // Debugging line to print each read line
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

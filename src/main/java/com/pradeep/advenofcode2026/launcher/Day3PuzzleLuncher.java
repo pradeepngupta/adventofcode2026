@@ -2,7 +2,7 @@ package com.pradeep.advenofcode2026.launcher;
 
 public class Day3PuzzleLuncher {
     static void main(String[] ignoredArgs) {
-        PuzzleLauncher puzzleLauncher = null;
+        PuzzleLauncher puzzleLauncher;
         try {
             puzzleLauncher = new PuzzleLauncher("3", false);
         } catch (Exception e) {
