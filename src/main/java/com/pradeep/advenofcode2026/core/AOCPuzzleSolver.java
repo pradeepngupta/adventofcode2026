@@ -32,11 +32,14 @@ public abstract class AOCPuzzleSolver {
         // Here you can read the input stream and process it as needed for the puzzle.
         // For example, you can read the lines from the input stream and pass them to the puzzle solution class.
         List<String> inputLines = new ArrayList<>();
+        System.out.println("Reading puzzle input from resource: " + inputFileName);
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
             String line;
+            System.out.println("line = reader.readLine()"); // Debugging line to check if reading starts
             while((line = reader.readLine()) != null) {
                 inputLines.add(line);
-        }
+                System.out.println("Read line: " + line); // Debugging line to print each read line
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
