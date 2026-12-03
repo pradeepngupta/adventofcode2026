@@ -24,27 +24,18 @@ class Day1PuzzleSolverTest {
         Day1PuzzleSolver solver = new Day1PuzzleSolver(false);
         assertNotNull(solver, "Day1PuzzleSolver should be instantiated successfully.");
 
-        List<String> exampleInput = List.of("57"
-                , "57"
-                , "55"
-                , "57"
-                , "76"
-                , "78"
-                , "57"
-                , "45"
-                , "43"
-                , "78"
-                , "43"
-                , "76"
-                , "43"
-                , "78"
-                , "57"
-                , "45"
-                , "57"
-                , "76"
-                , "43"
-                , "43"
-                , "76");
+        //Use Test data for example input
+        List<String> exampleInput = List.of(
+                "57",
+                "43",
+                "76",
+                "45",
+                "78",
+                "55",
+                "57",
+                "43",
+                "76"
+        );
         Object resultPart1 = solver.solvePuzzle(exampleInput, 1);
         assertNotNull(resultPart1, "Expected result for Part 1.");
         assertEquals(57L * 43L * 76L, resultPart1, "Expected product of top 3 most frequent IDs for Part 1.");

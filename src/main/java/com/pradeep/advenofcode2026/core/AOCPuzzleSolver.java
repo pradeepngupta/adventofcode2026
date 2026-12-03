@@ -59,5 +59,18 @@ public abstract class AOCPuzzleSolver {
         return result;
     }
 
-    public abstract Object solvePuzzle(List<String> inputLines, int part);
+    public Object solvePuzzle(List<String> inputLines, int part) {
+        if (part == 1) {
+           return solvePart1(inputLines);
+       } else if (part == 2) {
+           return solvePart2(inputLines);
+       } else {
+           System.err.println("Invalid part number: " + part);
+           throw new IllegalArgumentException("Invalid part number: " + part);
+       }
+    }
+
+    protected abstract Object solvePart2(List<String> inputLines);
+
+    protected abstract Object solvePart1(List<String> inputLines);
 }

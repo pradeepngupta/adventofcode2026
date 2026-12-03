@@ -12,23 +12,32 @@ class AOCPuzzleSolverTest {
 
     @Test
     void testConstructorForExample() {
-        AOCPuzzleSolver puzzleExampleSolver = new AOCPuzzleSolver( "1",  true) {
+        AOCPuzzleSolver puzzleExampleSolver = createAocPuzzleSolver();
+        assertNotNull(puzzleExampleSolver);
+    }
+
+    private AOCPuzzleSolver createAocPuzzleSolver(String day, boolean isExample) {
+        return new AOCPuzzleSolver( day,  isExample) {
+
             @Override
-            public Object solvePuzzle(List<String> inputLines, int part) {
+            protected Object solvePart2(List<String> inputLines) {
+                return null;
+            }
+
+            @Override
+            protected Object solvePart1(List<String> inputLines) {
                 return null;
             }
         };
-        assertNotNull(puzzleExampleSolver);
+    }
+
+    private AOCPuzzleSolver createAocPuzzleSolver() {
+        return createAocPuzzleSolver("1", true);
     }
 
     @Test
     void testGetPuzzleInputEmptyForExamplePuzzle() {
-        AOCPuzzleSolver puzzleExampleSolver = new AOCPuzzleSolver("1",  true) {
-            @Override
-            public Object solvePuzzle(List<String> inputLines, int part) {
-                return null;
-            }
-        };
+        AOCPuzzleSolver puzzleExampleSolver = createAocPuzzleSolver();
         try {
             List<String> inputLines = puzzleExampleSolver.getPuzzleInput();
             assertNotNull(inputLines);
@@ -40,12 +49,7 @@ class AOCPuzzleSolverTest {
 
     @Test
     void testGetPuzzleInputNotEmptyForInputPuzzle() {
-        AOCPuzzleSolver puzzleExampleSolver = new AOCPuzzleSolver("1", false) {
-            @Override
-            public Object solvePuzzle(List<String> inputLines, int part) {
-                return null;
-            }
-        };
+        AOCPuzzleSolver puzzleExampleSolver = createAocPuzzleSolver("1", false);
         try {
             List<String> inputLines = puzzleExampleSolver.getPuzzleInput();
             assertNotNull(inputLines);
@@ -61,14 +65,15 @@ class AOCPuzzleSolverTest {
     @Test
     void testSolvePuzzle() {
         AOCPuzzleSolver puzzleExampleSolver = new AOCPuzzleSolver("1", false) {
+
             @Override
-            public Object solvePuzzle(List<String> inputLines, int part) {
-                if (part == 1) {
-                    return "Part 1 Result";
-                } else if (part == 2) {
-                    return "Part 2 Result";
-                }
-                return null;
+            protected Object solvePart2(List<String> inputLines) {
+                return "Part 2 Result";
+            }
+
+            @Override
+            protected Object solvePart1(List<String> inputLines) {
+                return "Part 1 Result";
             }
         };
         try {
@@ -84,12 +89,7 @@ class AOCPuzzleSolverTest {
 
     @Test
     void testGetPuzzleInputEmptyForNoExistingPuzzle() {
-        AOCPuzzleSolver puzzleExampleSolver = new AOCPuzzleSolver("INVALID", true) {
-            @Override
-            public Object solvePuzzle(List<String> inputLines, int part) {
-                return null;
-            }
-        };
+        AOCPuzzleSolver puzzleExampleSolver = createAocPuzzleSolver("INVALID", true);
         assertThrows(FileNotFoundException.class, puzzleExampleSolver::getPuzzleInput);
     }
 }

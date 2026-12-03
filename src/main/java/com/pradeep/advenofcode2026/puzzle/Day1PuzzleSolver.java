@@ -10,8 +10,7 @@ public class Day1PuzzleSolver extends AOCPuzzleSolver {
         super("1", isExample);
     }
 
-    @Override
-    public Object solvePuzzle(List<String> inputLines, int part) {
+    private Map<Long, Integer> getCountsMap(List<String> inputLines) {
         // Implementation for solving the Dusty Shed puzzle
         // Count the frequency of each ID
         Map<Long, Integer> counts = new java.util.HashMap<>();
@@ -28,14 +27,19 @@ public class Day1PuzzleSolver extends AOCPuzzleSolver {
                 }
             }
         }
-        if (part == 1) {
-            return getProductCGA(counts);
-        } else if (part == 2) {
-            return getProductTTS(counts);
-        } else {
-            System.err.println("Invalid part number: " + part);
-        }
-        return null;
+        return counts;
+    }
+
+    @Override
+    protected Object solvePart2(List<String> inputLines) {
+        Map<Long, Integer> counts = getCountsMap(inputLines);
+        return getProductTTS(counts);
+    }
+
+    @Override
+    protected Object solvePart1(List<String> inputLines) {
+        Map<Long, Integer> counts = getCountsMap(inputLines);
+        return getProductCGA(counts);
     }
 
     // searching for the contraptions, gizmos, and apparatuses
